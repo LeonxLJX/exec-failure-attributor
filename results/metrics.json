@@ -1,0 +1,449 @@
+{
+  "seed": 20261214,
+  "metrics": {
+    "n_traces": 500,
+    "unique_input_traces": 500,
+    "labels": [
+      "OK",
+      "SCHEMA_ERROR",
+      "ARG_ERROR",
+      "TIMEOUT",
+      "PERMISSION",
+      "DOWNSTREAM_5XX",
+      "UNATTRIBUTABLE"
+    ],
+    "confusion_matrix": [
+      [
+        87,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        0,
+        80,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        80,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        70,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        60,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        78,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        40
+      ]
+    ],
+    "per_class": {
+      "OK": {
+        "precision": 1.0,
+        "recall": 0.9667,
+        "f1": 0.9831,
+        "tp": 87,
+        "fp": 0,
+        "fn": 3,
+        "support": 90,
+        "predicted": 87
+      },
+      "SCHEMA_ERROR": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 80,
+        "fp": 0,
+        "fn": 0,
+        "support": 80,
+        "predicted": 80
+      },
+      "ARG_ERROR": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 80,
+        "fp": 0,
+        "fn": 0,
+        "support": 80,
+        "predicted": 80
+      },
+      "TIMEOUT": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 70,
+        "fp": 0,
+        "fn": 0,
+        "support": 70,
+        "predicted": 70
+      },
+      "PERMISSION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 60,
+        "fp": 0,
+        "fn": 0,
+        "support": 60,
+        "predicted": 60
+      },
+      "DOWNSTREAM_5XX": {
+        "precision": 1.0,
+        "recall": 0.975,
+        "f1": 0.9873,
+        "tp": 78,
+        "fp": 0,
+        "fn": 2,
+        "support": 80,
+        "predicted": 78
+      },
+      "UNATTRIBUTABLE": {
+        "precision": 0.8889,
+        "recall": 1.0,
+        "f1": 0.9412,
+        "tp": 40,
+        "fp": 5,
+        "fn": 0,
+        "support": 40,
+        "predicted": 45
+      }
+    },
+    "macro_f1": 0.9874,
+    "failure_macro_f1": 0.9975,
+    "accuracy": 0.99,
+    "worst_recall_label": "OK",
+    "worst_recall": 0.9667,
+    "repair_executable_pass_rate": 0.986,
+    "repair_pass_count": 493,
+    "repair_fail_examples": [
+      {
+        "trace_id": "tr-00043",
+        "reason": "缺少具体字段名/参数名"
+      },
+      {
+        "trace_id": "tr-00052",
+        "reason": "缺少具体字段名/参数名"
+      },
+      {
+        "trace_id": "tr-00060",
+        "reason": "缺少具体字段名/参数名"
+      },
+      {
+        "trace_id": "tr-00161",
+        "reason": "field=error.code 无法在原始 trace 字段中定位"
+      },
+      {
+        "trace_id": "tr-00203",
+        "reason": "缺少具体字段名/参数名"
+      }
+    ],
+    "attribution_distribution": {
+      "OK": 87,
+      "SCHEMA_ERROR": 80,
+      "ARG_ERROR": 80,
+      "TIMEOUT": 70,
+      "PERMISSION": 60,
+      "DOWNSTREAM_5XX": 78,
+      "UNATTRIBUTABLE": 45
+    },
+    "truth_distribution": {
+      "OK": 90,
+      "SCHEMA_ERROR": 80,
+      "ARG_ERROR": 80,
+      "TIMEOUT": 70,
+      "PERMISSION": 60,
+      "DOWNSTREAM_5XX": 80,
+      "UNATTRIBUTABLE": 40
+    },
+    "top_failure_modes": [
+      {
+        "pattern": "sandbox/ARG_INVALID_FORMAT -> ARG_ERROR",
+        "count": 18
+      },
+      {
+        "pattern": "crawl/ARG_INVALID_FORMAT -> ARG_ERROR",
+        "count": 17
+      },
+      {
+        "pattern": "sandbox/ARG_OUT_OF_RANGE -> ARG_ERROR",
+        "count": 13
+      },
+      {
+        "pattern": "crawl/ARG_OUT_OF_RANGE -> ARG_ERROR",
+        "count": 12
+      },
+      {
+        "pattern": "crawl/SCOPE_MISSING -> PERMISSION",
+        "count": 12
+      }
+    ],
+    "model_calls": 123,
+    "model_call_ratio": 0.246,
+    "rule_hits": {
+      "R0:ok_short_circuit": 87,
+      "R4:policy_denied": 60,
+      "R3:deadline_exceeded": 70,
+      "R1:schema_evidence": 80,
+      "R2:arg_constraint": 80
+    },
+    "evidence_mismatch_degraded": 6,
+    "evidence_replay_pass_rate": 1.0,
+    "evidence_checked": 1600,
+    "db_counts": {
+      "raw_events": 2500,
+      "attributions": 500,
+      "duplicate_ignored": 0,
+      "model_calls": 123,
+      "corrections": 1
+    },
+    "trap_count": 76,
+    "dirty_count": 45,
+    "exactly_one_attribution": true
+  },
+  "correction_demo": {
+    "external_id": "ext-00344",
+    "before": {
+      "label": "UNATTRIBUTABLE",
+      "attributions": 500,
+      "raw_events": 2500,
+      "corrections": 0
+    },
+    "after": {
+      "label": "DOWNSTREAM_5XX",
+      "attributions": 500,
+      "raw_events": 2500,
+      "corrections": 1
+    },
+    "append_only_kept": true
+  },
+  "injections": {
+    "duplicate_report": {
+      "checks": {
+        "归因总数 == 输入 trace 数": true,
+        "无漏判": true,
+        "无重复归因": true,
+        "append-only 事件可回放": true
+      },
+      "ok": true,
+      "alarm": null,
+      "unique_traces": 500,
+      "raw_input_count": 540,
+      "attributions": 500,
+      "duplicate_ignored": 200,
+      "model_calls": 123,
+      "label_shift": 0,
+      "cn": "重复上报"
+    },
+    "out_of_order": {
+      "checks": {
+        "归因总数 == 输入 trace 数": true,
+        "无漏判": true,
+        "无重复归因": true,
+        "append-only 事件可回放": true
+      },
+      "ok": true,
+      "alarm": null,
+      "unique_traces": 500,
+      "raw_input_count": 500,
+      "attributions": 500,
+      "duplicate_ignored": 0,
+      "model_calls": 123,
+      "label_shift": 0,
+      "cn": "乱序到达"
+    },
+    "trace_truncation": {
+      "checks": {
+        "归因总数 == 输入 trace 数": true,
+        "无漏判": true,
+        "无重复归因": true,
+        "append-only 事件可回放": true
+      },
+      "ok": true,
+      "alarm": null,
+      "unique_traces": 500,
+      "raw_input_count": 500,
+      "attributions": 500,
+      "duplicate_ignored": 0,
+      "model_calls": 123,
+      "label_shift": 5,
+      "cn": "trace 截断"
+    },
+    "clock_skew": {
+      "checks": {
+        "归因总数 == 输入 trace 数": true,
+        "无漏判": true,
+        "无重复归因": true,
+        "append-only 事件可回放": true
+      },
+      "ok": true,
+      "alarm": null,
+      "unique_traces": 500,
+      "raw_input_count": 500,
+      "attributions": 500,
+      "duplicate_ignored": 0,
+      "model_calls": 123,
+      "label_shift": 0,
+      "cn": "时钟跳变"
+    },
+    "downstream_500": {
+      "checks": {
+        "归因总数 == 输入 trace 数": true,
+        "无漏判": true,
+        "无重复归因": true,
+        "append-only 事件可回放": true
+      },
+      "ok": true,
+      "alarm": null,
+      "unique_traces": 500,
+      "raw_input_count": 500,
+      "attributions": 500,
+      "duplicate_ignored": 0,
+      "model_calls": 153,
+      "label_shift": 30,
+      "cn": "模拟下游 500"
+    }
+  },
+  "replay": {
+    "hash_run1": "63ec61d34f8d68f88e211205b6aa67087457c241f5b541cffbd69fcf8978f5d8",
+    "hash_run2": "63ec61d34f8d68f88e211205b6aa67087457c241f5b541cffbd69fcf8978f5d8",
+    "bytes_run1": 1310520,
+    "bytes_run2": 1310520,
+    "byte_identical": true,
+    "rows": 500,
+    "model_calls_run1": 123,
+    "model_calls_run2": 123
+  },
+  "workflow_replay": {
+    "runs": [
+      {
+        "executed": [
+          "fetch_input",
+          "charge_quota"
+        ],
+        "failed_at": "call_sandbox",
+        "fingerprint": "4e01b6603b5b0b33467f99b42b18b7c57803ee9fe3ebef5e84bf6cce09dcfd18",
+        "effects": {
+          "charge_quota": 1
+        },
+        "state": {
+          "fetch_input": {
+            "status": "done",
+            "value": "trace-batch-001"
+          },
+          "charge_quota": {
+            "status": "done",
+            "value": "quota-1"
+          }
+        }
+      },
+      {
+        "executed": [
+          "call_sandbox",
+          "write_result"
+        ],
+        "failed_at": null,
+        "fingerprint": "a3f31fe6893da996f6055ce2b67a4f6de97de68664fb0c20b72304423751ee41",
+        "effects": {
+          "charge_quota": 1,
+          "write_result": 1
+        },
+        "state": {
+          "fetch_input": {
+            "status": "done",
+            "value": "trace-batch-001"
+          },
+          "charge_quota": {
+            "status": "done",
+            "value": "quota-1"
+          },
+          "call_sandbox": {
+            "status": "done",
+            "value": "sandbox-result-ok"
+          },
+          "write_result": {
+            "status": "done",
+            "value": "result-row-1"
+          }
+        }
+      },
+      {
+        "executed": [],
+        "failed_at": null,
+        "fingerprint": "a3f31fe6893da996f6055ce2b67a4f6de97de68664fb0c20b72304423751ee41",
+        "effects": {
+          "charge_quota": 1,
+          "write_result": 1
+        },
+        "state": {
+          "fetch_input": {
+            "status": "done",
+            "value": "trace-batch-001"
+          },
+          "charge_quota": {
+            "status": "done",
+            "value": "quota-1"
+          },
+          "call_sandbox": {
+            "status": "done",
+            "value": "sandbox-result-ok"
+          },
+          "write_result": {
+            "status": "done",
+            "value": "result-row-1"
+          }
+        }
+      }
+    ],
+    "history_events": 5,
+    "checks": {
+      "首次在 call_sandbox 失败": true,
+      "重放补齐剩余步骤": true,
+      "重放后状态一致": true,
+      "副作用不重复": true,
+      "历史只追加": true
+    },
+    "ok": true
+  },
+  "overall_ok": true
+}
